@@ -1,29 +1,22 @@
 Welcome to the datawheel-canon wiki!
 
 # Getting Started
-`npm i datawheel-canon`
-
-Add to your package.json
+From a clean directory, create a `package.json` file with:
 ```
-  "scripts": {
-    "dev": "canon-dev",
-    "build": "canon-build",
-    "start": "canon-start",
-  },
+`npm init`
 ```
 
-Make 2 directories
-/app
-/app/components
-/app/pages
+Next, install the canon core lib:
+```
+npm i @datawheel/canon-core
+```
 
-Create routes.jsx
+Once install, run the setup command to create the necessary file structure:
+```
+npx canon-setup
+```
 
-Create reducers
-index.js
-
-Adding support for language:
-Create `LANGUAGES` environment variable
+DONE!
 
 # Deployment
 
