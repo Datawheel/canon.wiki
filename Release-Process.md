@@ -10,6 +10,8 @@
 
 ### Release
 
+1) Navigate in your terminal to the top-level folder of your node package (the one that contains `package.json`) 
+
 1) Make sure your local repo is on the `master` branch (git checkout master) and is up to date (`git pull origin master`) 
 
 2) Increment the version number in `package.json`. Save the file but do not commit nor push it.
