@@ -10,7 +10,7 @@
 
 ### Release
 
-1) Make sure your local master branch is up to date (`git pull origin master`) 
+1) Make sure your local repo is on the `master` branch (git checkout master) and is up to date (`git pull origin master`) 
 
 2) Increment the version number in `package.json`. Save the file but do not commit nor push it.
 
