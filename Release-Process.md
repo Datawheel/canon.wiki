@@ -1,0 +1,17 @@
+### First-time Setup
+
+1) Generate Personal Github token (Settings -> Developer Settings -> Personal Access Tokens)
+
+2) Add token to path/env as `GITHUB_TOKEN`
+
+3) Set up account at npmjs.com and request invite to Datawheel org
+
+4) Login to your local npm instance using `npm login`
+
+### Release
+
+1) Make sure your local master branch is up to date (`git pull origin master`) 
+
+2) Increment the version number in `package.json`. Save the file but do not commit nor push it.
+
+3) Run `npm run release`
