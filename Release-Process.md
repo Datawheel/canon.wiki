@@ -16,4 +16,4 @@
 
 3) Increment the version number in `package.json`. Save the file but do not commit nor push it.
 
-4) Run `npm run release`
+4) Run `pnpm run release [package-name, e.g., cms]`
