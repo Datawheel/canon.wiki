@@ -16,15 +16,13 @@
 
 3) Increment the version number in `package.json`. Save the file but do not commit nor push it.
 
-4) If the version bump is Semantic Minor or greater (`x` or `y` in `x.y.z`), also update the `peerDependencies` and `devDependencies` of all other packages to match the new `x.y`. For example, if updating canon-core to 0.21.x, canon-cms should respect that:
+4) If the version bump is Semantic Minor or greater (`x` or `y` in `x.y.z`), also update the `peerDependencies` and `devDependencies` of all other packages to match the new `x.y`. For example, if updating canon-core to 0.21.x, canon-cms package.json should respect that:
 
 ```
-...
 "devDependencies": {
   "@datawheel/canon-core": "workspace:^0.21.0",
   "@datawheel/canon-logiclayer": "workspace:^0.5.0"
 }
-...
 ```
 
 5) Run `pnpm run release [package-name, e.g., cms]`
