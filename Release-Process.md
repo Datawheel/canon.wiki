@@ -16,7 +16,7 @@
 
 3) Increment the version number in `package.json`. Save the file but do not commit nor push it.
 
-4) If the version bump is Semantic Minor or greater (`x` or `y` in `x.y.z`), also update the `peerDependencies` and `devDependencies` of all other packages to match the new `x.y`. For example, if updating canon-core to 0.21.x, canon-cms package.json should respect that:
+4) If the version bump is Semantic Minor or greater (`x` or `y` in `x.y.z`), also update the `peerDependencies` and `devDependencies` of all other packages to match the new `x.y`. For example, if updating canon-core to `0.21.x`, canon-cms package.json should respect that:
 
 ```
 "devDependencies": {
