@@ -1,23 +1,6 @@
-`canon-core` has many outdated dependencies, and we have decided to move our front-end stack away from a proprietary front-end framework in favor of a more widely adopted, supported, and updated framework (such as Next.js). This guide walks through the process of porting an already existing `canon-core` site to Next.js, and any pitfalls and caveats found along the way. We expect this guide to grow slowly over time, as more sites and features are ported to Next.js.
+`canon-core` has many outdated dependencies, and Datawheel as a company have decided to start moving our front-end stack away from a proprietary front-end framework in favor of a more widely adopted, supported, and updated framework (such as Next.js). This guide walks through the process of porting an already existing `canon-core` site to Next.js, and any pitfalls and caveats we found along the way. We expect this guide to grow slowly over time, as more sites and features are ported to Next.js.
 
-The initial impotus for this guide was to get around some critical package vulnerabilities in [Unlocking Knowledge](https://github.com/Datawheel/alphasights-site), a consulting project where the client's DevOps team will not host the site until all critical issues are addressed. Take a look at the before and after of running `npm audit` in that project:
-
-
-|`canon-core`|`next`|
-|:-:|:-:|
-|![](https://github.com/datawheel/company/raw/master/wiki/nextjs/audit-canon.png)|![](https://github.com/datawheel/company/raw/master/wiki/nextjs/audit-nextjs.png)|
-
-Futhermore, when looking at initial Lighthouse scores, things also improve fairly drastically. Here are the results for a simple homepage with no data before and after the port:
-
-|`canon-core` homepage|`next` homepage|
-|:-:|:-:|
-|![](https://github.com/datawheel/company/raw/master/wiki/nextjs/lighthouse-home-canon.png)|![](https://github.com/datawheel/company/raw/master/wiki/nextjs/lighthouse-home-nextjs.png)|
-
-Additionally, immediate improvements can be seen on pages with server-side rendered data and many visualizations (not a full `canon-cms` Profile, but close to it):
-
-|`canon-core` data page|`next` data page|
-|:-:|:-:|
-|![](https://github.com/datawheel/company/raw/master/wiki/nextjs/lighthouse-data-canon.png)|![](https://github.com/datawheel/company/raw/master/wiki/nextjs/lighthouse-data-nextjs.png)|
+The initial impetus for this guide was to get around some critical package vulnerabilities in a consulting project where the client's DevOps team would not host the site until all critical issues were addressed.
 
 ## Migration Steps
 1. [Upgrade Node](#upgrade-node)
