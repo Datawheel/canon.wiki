@@ -296,11 +296,24 @@ import "$root/pages/About/index.css";
 
 ### style.yml
 
-Convert the current `app/style.yml` file to JavaScript using an online converter (like [this one](https://onlineyamltools.com/convert-yaml-to-json)), and copy/paste the result into a new file at root called:
+Convert the current `app/style.yml` file to JavaScript using an online converter (like [this one](https://onlineyamltools.com/convert-yaml-to-json)), and copy/paste the result into a new file at root called (including `module.exports`):
 
 `./postcss.variables.js`
 
-You may be missing certain fallback values that we injected by canon, so if you see console warnings stating this, take a look at [this CSS file](https://github.com/Datawheel/canon/blob/master/packages/core/src/variables.css) that includes all of the canon fallbacks and add them to your new `postcss.variables.js` file.
+You may be missing certain fallback values that we injected by canon, so if you see console warnings stating this, take a look at [this CSS file](https://github.com/Datawheel/canon/blob/master/packages/core/src/variables.css) that includes all of the canon fallbacks and add them to your new `postcss.variables.js` file. Here is an example of what this file should look like in terms of structure:
+
+```js
+module.exports = {
+  "navy": "#001D3A",
+  "navy-light": "#193552",
+  "bahama-blue": "#2B5681",
+  "blood-orange": "#FD3001",
+  "light-orange": "#FC8300",
+  "light-blue": "#0074E3",
+  "mint": "#0DD1AB",
+  ...
+};
+```
 
 ### PostCSS
 
@@ -427,48 +440,27 @@ const {pathname} = router;
 
 ## Fix D3plus
 
-`d3plus-react` v1 was built for v15 of React, and as such needs some special handling to use it with the latest version of React. This requires two things:
-
-1. using dynamic imports for any component that imports `d3plus-react` components
-2. manually folding in the global config to each `config` prop
-
-To use dynamic imports, change your component imports from this syntax:
-```jsx
-import WorldMap from "$root/components/Viz/WorldMap";
-```
-
-To this:
-```jsx
-import dynamic from "next/dynamic";
-const WorldMap = dynamic(
-  () => import("$root/components/Viz/WorldMap"),
-  {ssr: false}
-);
-```
-
-This dynamic importing will enable server-side rendering of these components. Once the visualizations are rendering, you may have a global config object in `app/d3plus.js` that you would like to apply to all visualizations. The v1 release of `d3plus-react` uses a legacy context method in React which is no longer supported in the latest versions of React. Like with the dynamic imports, until `d3plus-react` updates to suppor the latest React, we need to manually fold this global config into our visualizations. Store the file wherever you would like (maybe `helpers/d3plus.js`?), and then import it into every component that uses a `d3plus-react` visualization. 😅
+The latest version of `d3plus-react` uses the latest context provider/hook logic supported by React, so you will need to manually add the Provider and global config into your project, most likely in `_app.js`, here is an exerpt:
 
 ```jsx
-import globalConfig from "$root/helpers/d3plus.js";
-import {assign} from "d3plus-common";
-```
-
-Then, use the [assign](https://github.com/d3plus/d3plus-common/#assign) function from `d3plus-common` to deeply merge your local `config` prop with the `globalConfig` like this:
-
-```jsx
-<LinePlot config={assign({}, globalConfig, {
-  groupBy: "name",
-  x: "date",
-  y: "value"
-})} />
-```
-
-If you are having issues using enter/update/exit in a custom D3 visualization, there may be a dependency mismatch between `d3-selection` and `d3-transition` (which should show as a linting error wherever you us `.transition()` in your code). If that is the case, add these 3 lines to the top of that file and use `d3Select` instead of the raw `select`:
-
-```jsx
-import {select as d3Select} from "d3-selection";
-import {transition as d3Transition} from "d3-transition";
-d3Select.prototype.transition = d3Transition;
+import {D3plusContext} from "d3plus-react";
+...
+const globalConfig = {
+  shapeConfig: {
+    fill: "red"
+  }
+};
+...
+function App(props) {
+  const {Component, pageProps} = props;
+  ...
+  return (
+    <D3plusContext.Provider value={globalConfig}>
+      <Component {...pageProps} />
+    </D3plusContext.Provider>
+  );
+}
+...
 ```
 
 ---
