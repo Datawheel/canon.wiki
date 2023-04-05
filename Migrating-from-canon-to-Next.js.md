@@ -440,7 +440,7 @@ const {pathname} = router;
 
 ## Fix D3plus
 
-The latest version of `d3plus-react` uses the latest context provider/hook logic supported by React, so you will need to manually add the Provider and global config into your project, most likely in `_app.js`, here is an exerpt:
+The latest version of `d3plus-react` uses the latest context provider/hook logic supported by React, so you will need to manually add the Provider and global config into your project, most likely in `_app.js`, here is an excerpt:
 
 ```jsx
 import {D3plusContext} from "d3plus-react";
